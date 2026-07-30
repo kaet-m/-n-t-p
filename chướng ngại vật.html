@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VƯỢT CHƯỚNG NGOẠI VẬT - 1 MẠNG DUY NHẤT</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            min-height: 100vh;
+        }
+        h1 {
+            color: #fbbf24;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 26px;
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+            text-align: center;
+        }
+
+        /* KHU VỰC ĐƯỜNG CHẠY SINH ĐỘNG */
+        .stage-container {
+            width: 100%;
+            max-width: 900px;
+            height: 180px;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            border: 3px solid #ef4444; /* Viền đỏ cảnh báo 1 mạng */
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Mây & Núi đồi phía sau */
+        .sky-bg {
+            position: absolute;
+            top: 15px;
+            width: 200%;
+            display: flex;
+            justify-content: space-around;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: moveClouds 20s linear infinite;
+        }
+        @keyframes moveClouds {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .mountains {
+            position: absolute;
+            bottom: 35px;
+            width: 100%;
+            height: 60px;
+            background: repeating-linear-gradient(135deg, #1e293b, #1e293b 20px, #334155 20px, #334155 40px);
+            clip-path: polygon(0 100%, 15% 30%, 35% 80%, 55% 20%, 75% 70%, 90% 10%, 100% 100%);
+            opacity: 0.5;
+        }
+
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 35px;
+            background: linear-gradient(90deg, #15803d, #22c55e);
+            border-top: 4px solid #4ade80;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            right: 15px;
+            height: 12px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.2);
+            overflow: hidden;
+            z-index: 20;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ef4444, #fbbf24);
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px #fbbf24;
+        }
+
+        /* Nhân vật chạy */
+        .runner {
+            position: absolute;
+            bottom: 35px;
+            left: 2%;
+            font-size: 42px;
+            transform: scaleX(-1);
+            transition: left 0.5s ease-in-out, bottom 0.3s ease;
+            z-index: 15;
+            filter: drop-shadow(-3px 5px 5px rgba(0,0,0,0.6));
+        }
+        .runner.jump {
+            animation: jumpArc 0.6s ease-in-out;
+        }
+        @keyframes jumpArc {
+            0% { bottom: 35px; }
+            50% { bottom: 105px; }
+            100% { bottom: 35px; }
+        }
+        .runner.hit {
+            animation: crash 0.5s ease-in-out;
+        }
+        @keyframes crash {
+            0%, 100% { transform: scaleX(-1) translateX(0); }
+            25% { transform: scaleX(-1) translateX(-20px) rotate(-20deg); }
+            75% { transform: scaleX(-1) translateX(10px) rotate(10deg); }
+        }
+
+        /* Chướng ngại vật rào chắn */
+        .hurdle {
+            position: absolute;
+            bottom: 35px;
+            font-size: 30px;
+            z-index: 10;
+            transition: opacity 0.3s ease;
+        }
+
+        .finish-flag {
+            position: absolute;
+            bottom: 35px;
+            right: 1.5%;
+            font-size: 42px;
+            z-index: 10;
+        }
+
+        /* KHU VỰC CÂU HỎI TRẮC NGHIỆM */
+        .quiz-card {
+            width: 100%;
+            max-width: 900px;
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .q-badge {
+            background: #2563eb;
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+        }
+        .lives-box {
+            font-size: 24px;
+            letter-spacing: 4px;
+        }
+        .timer {
+            background: #dc2626;
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 15px;
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);
+        }
+        .question-text {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            line-height: 1.5;
+            min-height: 55px;
+            color: #f1f5f9;
+        }
+
+        /* Đáp án ABCD */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .btn-option {
+            background: #0f172a;
+            color: #f8fafc;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 15px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+        .btn-option:hover:not(:disabled) {
+            background: #1e293b;
+            border-color: #fbbf24;
+            transform: translateY(-2px);
+        }
+        .btn-option:disabled {
+            cursor: default;
+        }
+        .opt-prefix {
+            font-weight: bold;
+            background: #1e293b;
+            color: #fbbf24;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+            border: 1px solid #475569;
+        }
+
+        .correct { background: #166534 !important; border-color: #22c55e !important; color: #fff !important; }
+        .wrong { background: #991b1b !important; border-color: #ef4444 !important; color: #fff !important; }
+
+        .explanation-box {
+            margin-top: 15px;
+            padding: 14px;
+            background: #0f172a;
+            border-left: 5px solid #ef4444;
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+
+        .btn-next {
+            margin-top: 15px;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            color: #0f172a;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+        .btn-next:hover { opacity: 0.95; }
+    </style>
+</head>
+<body>
+
+    <h1>🏃‍♂️ VƯỢT CHƯỚNG NGOẠI VẬT 🏃‍♂️</h1>
+
+    <!-- KHU VỰC ĐƯỜNG CHẠY -->
+    <div class="stage-container">
+        <div class="sky-bg">☁️ ☁️ ☁️ ☁️ ☁️</div>
+        <div class="mountains"></div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="runner" id="runner">🏃‍♂️</div>
+        <div class="hurdle" id="hurdle">🚧</div>
+        <div class="finish-flag">🏆</div>
+        <div class="ground"></div>
+    </div>
+
+    <!-- KHU VỰC CÂU HỎI TRẮC NGHIỆM -->
+    <div class="quiz-card">
+        <div class="quiz-header">
+            <span class="q-badge" id="qBadge">Ải 1 / 20</span>
+            <div class="lives-box" id="livesBox">❤️</div>
+            <div class="timer" id="timer">30s</div>
+        </div>
+
+        <div class="question-text" id="qText">Đang tải câu hỏi...</div>
+
+        <!-- SỬA LỖI BUG TRÙNG ID DÁP ÁN B -->
+        <div class="options-grid" id="optionsGrid">
+            <button class="btn-option" onclick="checkAnswer(0)"><span class="opt-prefix">A</span><span id="opt0"></span></button>
+            <button class="btn-option" onclick="checkAnswer(1)"><span class="opt-prefix">B</span><span id="opt1"></span></button>
+            <button class="btn-option" onclick="checkAnswer(2)"><span class="opt-prefix">C</span><span id="opt2"></span></button>
+            <button class="btn-option" onclick="checkAnswer(3)"><span class="opt-prefix">D</span><span id="opt3"></span></button>
+        </div>
+
+        <div class="explanation-box" id="explanationBox">
+            💡 <b>Căn cứ lý thuyết:</b> <span id="expText"></span>
+        </div>
+
+        <button class="btn-next" id="btnNext" onclick="nextQuestion()">TIẾP TỤC VƯỢT ẢI ➡️</button>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "[Chủ đề 1] Hậu tố nào sau đây dùng để nhận biết ĐỘNG TỪ?",
+                options: ["-ment, -tion", "-ize, -ate, -fy", "-ful, -less", "-ship, -dom"],
+                correct: 1,
+                exp: "Hậu tố Động từ gồm: -ize/-ise, -ate, -fy, -en."
+            },
+            {
+                q: "[Chủ đề 1] Các hậu tố -ness, -ity, -ance, -hood thuộc loại từ nào?",
+                options: ["Tính từ", "Động từ", "Trạng từ", "Danh từ"],
+                correct: 3,
+                exp: "Đây là các hậu tố cấu tạo Danh từ."
+            },
+            {
+                q: "[Chủ đề 2] Từ 'troublesome' thuộc loại từ nào trong bảng phân loại?",
+                options: ["Danh từ", "Tính từ", "Động từ", "Trạng từ"],
+                correct: 1,
+                exp: "'troublesome' mang hậu tố -some => Tính từ."
+            },
+            {
+                q: "[Chủ đề 2] Từ 'freedom' và 'endurance' được phân loại là gì?",
+                options: ["Danh từ", "Tính từ", "Động từ", "Trạng từ"],
+                correct: 0,
+                exp: "'freedom' (-dom) và 'endurance' (-ance) đều là Danh từ."
+            },
+            {
+                q: "[Chủ đề 3] Phát biểu nào sau đây là SAI?",
+                options: ["Trạng từ đứng trước tính từ", "Sau giới từ đi với N / V-ing / Clause", "In spite of đi với N / V-ing", "Sau các V tri giác đi với Tính từ"],
+                correct: 1,
+                exp: "Theo lý thuyết: Sau giới từ chỉ đi với N / V-ing / Wh-word, KHÔNG đi với Mệnh đề (Clause)."
+            },
+            {
+                q: "[Chủ đề 4] Tính từ KHÔNG đứng ở vị trí nào sau đây?",
+                options: ["Sau động từ thường", "Trước danh từ", "Sau tobe", "Sau các từ look, seem, become"],
+                correct: 0,
+                exp: "Sau động từ thường phải dùng Trạng từ, không dùng Tính từ."
+            },
+            {
+                q: "[Chủ đề 4] Trạng từ đứng ở vị trí nào trong các đáp án sau?",
+                options: ["Trước danh từ", "Giữa hai động từ", "Sau các động từ find, make", "Sau tobe làm tân ngữ"],
+                correct: 1,
+                exp: "Vị trí Trạng từ: sau động từ thường; trước tính từ; đầu câu; giữa hai động từ."
+            },
+            {
+                q: "[Chủ đề 5] Lượng từ nào đi với Danh từ đếm được số nhiều và Động từ chia SỐ NHIỀU?",
+                options: ["Much", "A large amount of", "A large number of", "A little"],
+                correct: 2,
+                exp: "A large number of + N đếm được số nhiều -> Động từ chia Số nhiều."
+            },
+            {
+                q: "[Chủ đề 5] Lượng từ 'Much' đi với loại danh từ nào và động từ chia ra sao?",
+                options: ["N đếm được số nhiều - Động từ số nhiều", "N không đếm được (U) - Động từ số ít", "N đếm được số ít - Động từ số ít", "Cả N đếm được và không đếm được"],
+                correct: 1,
+                exp: "Much + N không đếm được (U) -> Động từ chia Số ít."
+            },
+            {
+                q: "[Chủ đề 6] Phân biệt 'A number of' và 'The number of' đi với N số nhiều:",
+                options: ["Cả hai đều chia động từ số nhiều", "A number of chia số ít, The number of chia số nhiều", "A number of chia số nhiều, The number of chia số ít", "Cả hai đều chia động từ số ít"],
+                correct: 2,
+                exp: "A number of + N số nhiều -> ĐT chia số nhiều; The number of + N số nhiều -> ĐT chia số ít."
+            },
+            {
+                q: "[Chủ đề 6] Cấu trúc 'Many a + N số ít' chia động từ như thế nào?",
+                options: ["Động từ chia số ít", "Động từ chia số nhiều", "Giữ nguyên động từ", "Tùy thuộc ngữ cảnh"],
+                correct: 0,
+                exp: "Many a + N số ít -> Động từ chia SỐ ÍT."
+            },
+            {
+                q: "[Chủ đề 7] Khi có 2 đối tượng, ta dùng cấu trúc nào để chia động từ SỐ ÍT?",
+                options: ["None of + N (số nhiều)", "Neither / Either + N (số ít)", "Many of + N (số nhiều)", "Few of + N (số nhiều)"],
+                correct: 1,
+                exp: "2 đối tượng: Neither / Either + N (số ít) -> Động từ chia số ít."
+            },
+            {
+                q: "[Chủ đề 8] Sự khác biệt giữa 'a few + N' và 'few + N' là gì?",
+                options: ["'a few' mang nghĩa tích cực (có một vài), 'few' mang nghĩa tiêu cực (rất ít)", "'few' đi với N không đếm được", "'a few' mang nghĩa tiêu cực", "Cả hai đều giống hệt nhau"],
+                correct: 0,
+                exp: "a few + N = một vài (tích cực - có); few + N = rất ít (tiêu cực - gần như không có)."
+            },
+            {
+                q: "[Chủ đề 9] Cụm từ nối nào sau đây mang chức năng BỔ SUNG?",
+                options: ["in order to", "apart from", "in case of", "by means of"],
+                correct: 1,
+                exp: "Chức năng Bổ sung gồm: in addition to, apart from."
+            },
+            {
+                q: "[Chủ đề 9] Cụm 'according to' mang chức năng gì?",
+                options: ["Điều kiện/Tình huống", "Mục đích", "Cách thức/Phương pháp", "Dẫn nguồn"],
+                correct: 3,
+                exp: "According to = Dẫn nguồn (theo như...)."
+            },
+            {
+                q: "[Chủ đề 10] Cụm từ nào đi với V nguyên mẫu (V0)?",
+                options: ["For the purpose of", "In order to / So as to", "In case of", "Due to"],
+                correct: 1,
+                exp: "In order to / So as to + V0 (Chức năng chỉ mục đích)."
+            },
+            {
+                q: "[Chủ đề 10] Từ nối nào dưới đây bắt buộc đứng trước một MỆNH ĐỀ (Clause)?",
+                options: ["Despite", "Because of", "Therefore", "According to"],
+                correct: 2,
+                exp: "Therefore / However + Mệnh đề (Clause)."
+            },
+            {
+                q: "[Chủ đề 11] Cụm từ nào mang nghĩa 'Miễn là, với điều kiện là' (Điều kiện bắt buộc)?",
+                options: ["Supposing", "Provided that / As long as", "Otherwise", "Assuming"],
+                correct: 1,
+                exp: "Provided that / As long as = Miễn là, với điều kiện là."
+            },
+            {
+                q: "[Chủ đề 12] Cụm 'Even if' khác 'Even though' ở điểm nào?",
+                options: ["Even if diễn tả Giả định (chưa xảy ra/không chắc)", "Even if diễn tả Sự thật đã diễn ra", "Even if bắt buộc đi với Noun", "Even if chia thì quá khứ hoàn thành"],
+                correct: 0,
+                exp: "Even though: Sự thật trái ngược. Even if: Giả định (chưa xảy ra hoặc không chắc xảy ra)."
+            },
+            {
+                q: "[Chủ đề 11] Từ 'Otherwise' mang chức năng và nghĩa tiếng Việt nào sau đây?",
+                options: ["Chức năng: Phòng ngừa - Nghĩa: Phòng khi...", "Chức năng: Nhượng bộ - Nghĩa: Mặc dù...", "Chức năng: Hậu quả - Nghĩa: Nếu không thì", "Chức năng: Điều kiện bắt buộc - Nghĩa: Miễn là"],
+                correct: 2,
+                exp: "Theo lý thuyết Question 11: 'Otherwise' mang chức năng chỉ HẬU QUẢ, nghĩa tiếng Việt là 'NẾU KHÔNG THÌ'."
+            }
+        ];
+
+        let currentIdx = 0;
+        let timer;
+        let timeLeft = 30;
+        let isAnswered = false;
+        let lives = 1; // 1 MẠNG DUY NHẤT
+
+        function updateLivesUI() {
+            let hearts = "";
+            for (let i = 0; i < lives; i++) hearts += "❤️";
+            for (let i = lives; i < 1; i++) hearts += "🖤";
+            document.getElementById("livesBox").innerText = hearts;
+        }
+
+        function updateHurdlePosition() {
+            const hurdle = document.getElementById("hurdle");
+            const targetPos = 2 + ((currentIdx + 1) * 4.3);
+            if (targetPos < 88) {
+                hurdle.style.left = targetPos + "%";
+                hurdle.style.opacity = "1";
+            } else {
+                hurdle.style.opacity = "0";
+            }
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = questions[currentIdx];
+            
+            document.getElementById("qBadge").innerText = `Ải ${currentIdx + 1} / ${questions.length}`;
+            document.getElementById("qText").innerText = q.q;
+            
+            for (let i = 0; i < 4; i++) {
+                const btn = document.querySelectorAll(".btn-option")[i];
+                btn.className = "btn-option";
+                btn.disabled = false;
+                document.getElementById(`opt${i}`).innerText = q.options[i];
+            }
+
+            document.getElementById("explanationBox").style.display = "none";
+            document.getElementById("btnNext").style.display = "none";
+            updateHurdlePosition();
+
+            // Đếm ngược thời gian
+            clearInterval(timer);
+            timeLeft = 30;
+            document.getElementById("timer").innerText = timeLeft + "s";
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById("timer").innerText = timeLeft + "s";
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    autoTimeOut();
+                }
+            }, 1000);
+        }
+
+        function checkAnswer(selectedIdx) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timer);
+
+            const q = questions[currentIdx];
+            const buttons = document.querySelectorAll(".btn-option");
+
+            // Khóa tất cả các nút
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selectedIdx === q.correct) {
+                buttons[selectedIdx].classList.add("correct");
+                jumpAndAdvance();
+            } else {
+                buttons[selectedIdx].classList.add("wrong");
+                buttons[q.correct].classList.add("correct");
+                handleWrongAnswer();
+            }
+
+            document.getElementById("expText").innerText = q.exp;
+            document.getElementById("explanationBox").style.display = "block";
+            
+            if (lives > 0) {
+                document.getElementById("btnNext").style.display = "block";
+            }
+        }
+
+        function autoTimeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+            const q = questions[currentIdx];
+            const buttons = document.querySelectorAll(".btn-option");
+            
+            buttons.forEach(btn => btn.disabled = true);
+            buttons[q.correct].classList.add("correct");
+            
+            handleWrongAnswer();
+            document.getElementById("expText").innerText = "Hết thời gian! " + q.exp;
+            document.getElementById("explanationBox").style.display = "block";
+        }
+
+        function handleWrongAnswer() {
+            lives--;
+            updateLivesUI();
+            
+            const runner = document.getElementById("runner");
+            runner.classList.add("hit");
+            setTimeout(() => runner.classList.remove("hit"), 500);
+
+            // BÁO THUA NGAY LẬP TỨC (DO 1 MẠNG)
+            if (lives <= 0) {
+                setTimeout(() => {
+                    alert("💥 GAME OVER! Chế độ 1 MẠNG DUY NHẤT: Bạn đã bị loại! Nhấn OK để thử lại.");
+                    location.reload();
+                }, 600);
+            }
+        }
+
+        function jumpAndAdvance() {
+            const runner = document.getElementById("runner");
+            
+            runner.classList.add("jump");
+            setTimeout(() => runner.classList.remove("jump"), 600);
+
+            const nextPos = 2 + ((currentIdx + 1) * 4.3);
+            runner.style.left = nextPos + "%";
+
+            const progress = ((currentIdx + 1) / questions.length) * 100;
+            document.getElementById("progressFill").style.width = progress + "%";
+        }
+
+        function nextQuestion() {
+            currentIdx++;
+            if (currentIdx < questions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById("runner").style.left = "88%";
+                alert("🏆 KỶ LỤC XUẤT SẮC! Bạn đã vượt qua tất cả 20 chướng ngại vật chỉ với 1 MẠNG DUY NHẤT!");
+                location.reload();
+            }
+        }
+
+        // Khởi chạy game
+        updateLivesUI();
+        loadQuestion();
+    </script>
+</body>
+</html>

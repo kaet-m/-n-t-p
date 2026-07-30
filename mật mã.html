@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURVIVAL VOCAB: ESCAPE THE CORE (30 STAGES)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050811;
+            --panel-bg: rgba(13, 22, 38, 0.9);
+            --neon-red: #ff2a6d;
+            --neon-blue: #05d9e8;
+            --neon-yellow: #ffc800;
+            --neon-green: #00ff66;
+            --text-color: #d1f7ff;
+            --btn-bg: rgba(5, 217, 232, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(5, 217, 232, 0.05) 0%, transparent 80%),
+                linear-gradient(rgba(255, 42, 109, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 42, 109, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 30px 30px, 30px 30px;
+        }
+
+        .shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: var(--panel-bg);
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 25px rgba(5, 217, 232, 0.2), inset 0 0 15px rgba(5, 217, 232, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(8px);
+            position: relative;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(5, 217, 232, 0.3);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--neon-red);
+            text-shadow: 0 0 10px rgba(255, 42, 109, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .hp-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hp-label { font-weight: bold; color: var(--neon-red); }
+
+        .hp-bar {
+            width: 130px;
+            height: 18px;
+            background: #111;
+            border: 1px solid var(--neon-red);
+            border-radius: 4px;
+            overflow: hidden;
+            padding: 2px;
+        }
+
+        .hp-fill {
+            height: 100%;
+            width: 100%;
+            background: var(--neon-red);
+            box-shadow: 0 0 8px var(--neon-red);
+            transition: width 0.3s ease;
+        }
+
+        .stage-badge {
+            background: rgba(255, 200, 0, 0.15);
+            border: 1px solid var(--neon-yellow);
+            color: var(--neon-yellow);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        .intro-text {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: #a5d7e8;
+        }
+
+        .rules-list {
+            background: rgba(255, 42, 109, 0.08);
+            border-left: 4px solid var(--neon-red);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .rules-list li { margin-left: 20px; margin-bottom: 6px; }
+
+        .quest-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(5, 217, 232, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .quest-type {
+            color: var(--neon-yellow);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .sentence {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .highlight {
+            color: var(--neon-blue);
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .opt-btn {
+            background: var(--btn-bg);
+            border: 1px solid var(--neon-blue);
+            color: var(--text-color);
+            padding: 14px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .opt-btn:hover {
+            background: rgba(5, 217, 232, 0.3);
+            border-color: var(--neon-green);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: rgba(5, 8, 17, 0.9);
+            border: 2px solid var(--neon-blue);
+            border-radius: 6px;
+            padding: 12px 16px;
+            color: var(--neon-green);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .btn {
+            background: var(--neon-blue);
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: var(--neon-green);
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        .feedback-msg {
+            margin-top: 15px;
+            font-size: 1.05rem;
+            min-height: 28px;
+            font-weight: bold;
+        }
+
+        .feedback-msg.correct { color: var(--neon-green); }
+        .feedback-msg.wrong { color: var(--neon-red); }
+
+        .result-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .win { color: var(--neon-green); text-shadow: 0 0 15px var(--neon-green); }
+        .lose { color: var(--neon-red); text-shadow: 0 0 15px var(--neon-red); }
+
+        .summary-box {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .title { font-size: 1.1rem; }
+            .input-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="gameWindow">
+        <header>
+            <div class="title">☣️ ESCAPE THE CORE (30 STAGES)</div>
+            <div class="status-bar">
+                <div class="stage-badge" id="stageBadge">STAGES: 0/30</div>
+                <div class="hp-container">
+                    <span class="hp-label">HP:</span>
+                    <div class="hp-bar">
+                        <div class="hp-fill" id="hpFill"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SCREEN 1: INTRO -->
+        <div id="startScreen" class="screen active">
+            <p class="intro-text">
+                ⚠️ <b>BÁO ĐỘNG TỘI CAO:</b> Hệ thống lõi năng lượng sắp nổ tung! Bạn phải vượt qua đúng <b>30 STAGES</b> thử thách từ vựng để mở từng khóa cửa an ninh.
+            </p>
+            
+            <div class="rules-list">
+                <h3>THÔNG SỐ SINH TỒN:</h3>
+                <ul>
+                    <li>Tổng số cửa: <b>30 Stages</b> (Bao gồm MCQ, True/False, Odd One Out, Tự điền).</li>
+                    <li>Mỗi lần trả lời sai: <b>Trừ 10% HP</b> (Được phép sai tối đa 9 lần).</li>
+                    <li>Cần tập trung cao độ để sống sót rời khỏi phòng thí nghiệm!</li>
+                </ul>
+            </div>
+
+            <button class="btn" onclick="startGame()">BẮT ĐẦU VƯỢT 30 STAGES ➔</button>
+        </div>
+
+        <!-- SCREEN 2: GAMEPLAY -->
+        <div id="gameScreen" class="screen">
+            <div class="quest-box">
+                <div class="quest-type" id="questType">FORMAT</div>
+                <div class="sentence" id="sentenceText">Question text...</div>
+            </div>
+
+            <div class="options-grid" id="optionsContainer"></div>
+
+            <form id="fillForm" style="display: none;" onsubmit="submitFillAnswer(event)">
+                <div class="input-group">
+                    <input type="text" id="userInput" placeholder="Nhập đáp án chính xác..." autocomplete="off" />
+                    <button type="submit" class="btn">XÁC NHẬN</button>
+                </div>
+            </form>
+
+            <div class="feedback-msg" id="feedbackMsg"></div>
+        </div>
+
+        <!-- SCREEN 3: RESULT -->
+        <div id="endScreen" class="screen">
+            <div class="result-title" id="resultTitle">RESULT</div>
+            <p id="resultDesc" style="text-align: center; font-size: 1.1rem;"></p>
+
+            <div class="summary-box">
+                <div class="summary-item">
+                    <span>Số stages đã hoàn thành:</span>
+                    <span id="scoreText" style="color: var(--neon-yellow);">0/30</span>
+                </div>
+                <div class="summary-item">
+                    <span>HP còn lại:</span>
+                    <span id="finalHpText" style="color: var(--neon-green);">100%</span>
+                </div>
+            </div>
+
+            <button class="btn" style="width: 100%; background: var(--neon-red); color: #fff;" onclick="resetGame()">CHƠI LẠI TỪ STAGE 1 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        // Ngân hàng ĐÚNG 30 CÂU HỎI (30 STAGES) - Unit 1.1 đến 1.5
+        const quests = [
+            // STAGES 1-5: MULTIPLE CHOICE
+            { format: "mcq", type: "STAGE 1: MULTIPLE CHOICE", question: "Choose the word that best fits: 'The new policy aims to _________ poverty in rural areas.'", options: ["exacerbate", "alleviate", "indifferent", "mediocre"], answer: "alleviate", explanation: "'Alleviate' có nghĩa là làm giảm nhẹ/xoa dịu." },
+            { format: "mcq", type: "STAGE 2: MULTIPLE CHOICE", question: "What is the SYNONYM of 'Assiduous'?", options: ["Indolent", "Diligent", "Destitute", "Vague"], answer: "Diligent", explanation: "'Assiduous' và 'Diligent' đều có nghĩa là chăm chỉ, cần cù." },
+            { format: "mcq", type: "STAGE 3: MULTIPLE CHOICE", question: "Plastic is a _________ material that takes hundreds of years to decompose.", options: ["synthetic", "abundant", "lucid", "indolent"], answer: "synthetic", explanation: "'Synthetic' nghĩa là vật liệu nhân tạo/tổng hợp." },
+            { format: "mcq", type: "STAGE 4: MULTIPLE CHOICE", question: "Which word is CLOSEST in meaning to 'Mediocre'?", options: ["Excellent", "Average", "Abundant", "Wealthy"], answer: "Average", explanation: "'Mediocre' có nghĩa là tầm thường, bình thường." },
+            { format: "mcq", type: "STAGE 5: MULTIPLE CHOICE", question: "Attendance at the safety briefing is _________ for all lab staff.", options: ["optional", "compulsory", "vague", "destitute"], answer: "compulsory", explanation: "'Compulsory' có nghĩa là bắt buộc." },
+
+            // STAGES 6-10: TRUE OR FALSE
+            { format: "tf", type: "STAGE 6: TRUE OR FALSE", question: "STATEMENT: 'Affluent' is the ANTONYM (Trái nghĩa) of 'Destitute'.", options: ["TRUE (ĐÚNG)", "FALSE (SAI)"], answer: "TRUE (ĐÚNG)", explanation: "Đúng! 'Affluent' (giàu có) đối lập hoàn toàn với 'Destitute' (nghèo khổ)." },
+            { format: "tf", type: "STAGE 7: TRUE OR FALSE", question: "STATEMENT: 'Ambiguous' means very clear, easy to understand, and well-explained.", options: ["TRUE (ĐÚNG)", "FALSE (SAI)"], answer: "FALSE (SAI)", explanation: "Sai! 'Ambiguous' có nghĩa là mơ hồ, mập mờ." },
+            { format: "tf", type: "STAGE 8: TRUE OR FALSE", question: "STATEMENT: 'Pervasive' means existing or spreading everywhere.", options: ["TRUE (ĐÚNG)", "FALSE (SAI)"], answer: "TRUE (ĐÚNG)", explanation: "Đúng! 'Pervasive' có nghĩa là lan tỏa/có mặt khắp nơi." },
+            { format: "tf", type: "STAGE 9: TRUE OR FALSE", question: "STATEMENT: 'Abundant' means extremely scarce and difficult to find.", options: ["TRUE (ĐÚNG)", "FALSE (SAI)"], answer: "FALSE (SAI)", explanation: "Sai! 'Abundant' có nghĩa là dồi dào, phong phú." },
+            { format: "tf", type: "STAGE 10: TRUE OR FALSE", question: "STATEMENT: 'Indifferent' means showing a lot of interest and enthusiasm.", options: ["TRUE (ĐÚNG)", "FALSE (SAI)"], answer: "FALSE (SAI)", explanation: "Sai! 'Indifferent' có nghĩa là thờ ơ, không quan tâm." },
+
+            // STAGES 11-15: ODD ONE OUT
+            { format: "odd", type: "STAGE 11: ODD ONE OUT", question: "Select the word that DOES NOT belong with the others:", options: ["Mandatory", "Compulsory", "Obligatory", "Optional"], answer: "Optional", explanation: "'Optional' (tự chọn) trái ngược nhóm với 3 từ còn lại (bắt buộc)." },
+            { format: "odd", type: "STAGE 12: ODD ONE OUT", question: "Select the word with a DIFFERENT meaning trend:", options: ["Mitigate", "Alleviate", "Exacerbate", "Ease"], answer: "Exacerbate", explanation: "'Exacerbate' (làm tồi tệ hơn) ngược nghĩa với 3 từ giảm nhẹ còn lại." },
+            { format: "odd", type: "STAGE 13: ODD ONE OUT", question: "Find the word that describes a NEGATIVE personality trait:", options: ["Diligent", "Assiduous", "Indolent", "Persistent"], answer: "Indolent", explanation: "'Indolent' (lười biếng) mang nghĩa tiêu cực, 3 từ còn lại mang nghĩa tích cực." },
+            { format: "odd", type: "STAGE 14: ODD ONE OUT", question: "Find the word that DOES NOT mean 'clear or easy to understand':", options: ["Lucid", "Transparent", "Explicit", "Ambiguous"], answer: "Ambiguous", explanation: "'Ambiguous' nghĩa là mập mờ, trái ngược với 3 từ minh bạch/rõ ràng." },
+            { format: "odd", type: "STAGE 15: ODD ONE OUT", question: "Select the word that DOES NOT mean 'wealthy':", options: ["Affluent", "Prosperous", "Destitute", "Opulent"], answer: "Destitute", explanation: "'Destitute' nghĩa là nghèo khổ, trái ngược hoàn toàn." },
+
+            // STAGES 16-20: SYNONYM & ANTONYM MATCHING
+            { format: "mcq", type: "STAGE 16: SYNONYM / ANTONYM", question: "Which pair of words are ANTONYMS (Trái nghĩa)?", options: ["Lucid - Vague", "Pervasive - Ubiquitous", "Assiduous - Hardworking", "Synthetic - Artificial"], answer: "Lucid - Vague", explanation: "'Lucid' (rõ ràng) đối lập với 'Vague' (mơ hồ)." },
+            { format: "mcq", type: "STAGE 17: SYNONYM / ANTONYM", question: "Which pair of words are SYNONYMS (Đồng nghĩa)?", options: ["Exacerbate - Mitigate", "Affluent - Destitute", "Mandatory - Compulsory", "Indolent - Diligent"], answer: "Mandatory - Compulsory", explanation: "Cả hai từ đều có nghĩa là bắt buộc." },
+            { format: "mcq", type: "STAGE 18: SYNONYM / ANTONYM", question: "What is the ANTONYM of 'Persistent'?", options: ["Unwavering", "Irresolute", "Tenacious", "Determined"], answer: "Irresolute", explanation: "'Irresolute' (do dự, thiếu kiên định) trái nghĩa với 'Persistent'." },
+            { format: "mcq", type: "STAGE 19: SYNONYM / ANTONYM", question: "Which word is the SYNONYM of 'Pervasive'?", options: ["Ubiquitous", "Scarce", "Rare", "Isolated"], answer: "Ubiquitous", explanation: "Cả 'Pervasive' và 'Ubiquitous' đều có nghĩa là phổ biến khắp nơi." },
+            { format: "mcq", type: "STAGE 20: SYNONYM / ANTONYM", question: "What is the ANTONYM of 'Exacerbate'?", options: ["Worsen", "Aggravate", "Mitigate", "Intensify"], answer: "Mitigate", explanation: "'Mitigate' (xoa dịu/làm nhẹ) trái nghĩa với 'Exacerbate' (làm tồi tệ hơn)." },
+
+            // STAGES 21-25: FILL-IN-THE-BLANK (WORD FORMS)
+            { format: "fill", type: "STAGE 21: FILL-IN-THE-BLANK", question: "Water and oxygen are _________ (INDISPENSABLE) to human existence.", answer: "indispensable", explanation: "'Indispensable' có nghĩa là không thể thiếu." },
+            { format: "fill", type: "STAGE 22: FILL-IN-THE-BLANK", question: "His _________ (PERSIST) paid off when he passed the exam.", answer: "persistence", explanation: "Danh từ của 'PERSIST' là 'Persistence' (Sự kiên trì)." },
+            { format: "fill", type: "STAGE 23: FILL-IN-THE-BLANK", question: "The doctors prescribed medicine for the _________ (ALLEVIATE) of pain.", answer: "alleviation", explanation: "Danh từ của 'ALLEVIATE' là 'Alleviation' (Sự giảm nhẹ)." },
+            { format: "fill", type: "STAGE 24: FILL-IN-THE-BLANK", question: "The spokesman answered reporters _________ (EQUIVOCAL).", answer: "equivocally", explanation: "Trạng từ của 'EQUIVOCAL' là 'Equivocally' (Một cách mập mờ)." },
+            { format: "fill", type: "STAGE 25: FILL-IN-THE-BLANK", question: "Most modern drugs are produced _________ (SYNTHESIS).", answer: "synthetically", explanation: "Trạng từ của 'SYNTHESIS' là 'Synthetically' (Bằng phương pháp tổng hợp)." },
+
+            // STAGES 26-30: CONTEXTUAL MASTERY
+            { format: "mcq", type: "STAGE 26: CONTEXTUAL MASTERY", question: "Without clean water, human survival becomes _________.", hint: "Không thể thực hiện được / Bất khả thi", options: ["impossible", "affluent", "lucid", "compulsory"], answer: "impossible", explanation: "Không có nước sạch, việc sinh tồn trở nên bất khả thi." },
+            { format: "fill", type: "STAGE 27: CONTEXTUAL MASTERY", question: "Corruption remains a _________ (PERVADE) issue in the administration.", answer: "pervasive", explanation: "Tính từ 'Pervasive' nghĩa là lan rộng, nhức nhối." },
+            { format: "tf", type: "STAGE 28: CONTEXTUAL MASTERY", question: "STATEMENT: 'As long as' can be used interchangeably with 'Provided that' in conditional sentences.", options: ["TRUE (ĐÚNG)", "FALSE (SAI)"], answer: "TRUE (ĐÚNG)", explanation: "Đúng! Cả 2 cấu trúc đều mang nghĩa 'Miễn là / Với điều kiện là'." },
+            { format: "mcq", type: "STAGE 29: CONTEXTUAL MASTERY", question: "Choose the correct sentence: 'Take an umbrella _________ it rains.'", options: ["in case", "even if", "otherwise", "unless"], answer: "in case", explanation: "'In case' dùng cho hành động phòng ngừa (Phòng khi trời mưa)." },
+            { format: "fill", type: "STAGE 30: FINAL ESCAPE STAGE", question: "She worked _________ (ASSIDUOUS) to achieve her dream of becoming a doctor.", answer: "assiduously", explanation: "Trạng từ 'Assiduously' có nghĩa là một cách siêng năng, cần cù." }
+        ];
+
+        let currentStage = 0;
+        let hp = 100;
+        let audioCtx = null;
+
+        function playSound(type) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(160, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(110, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            }
+        }
+
+        function startGame() {
+            currentStage = 0;
+            hp = 100;
+            updateHpBar();
+            switchScreen('gameScreen');
+            loadQuest();
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function loadQuest() {
+            if (currentStage >= quests.length) {
+                endGame(true);
+                return;
+            }
+
+            const q = quests[currentStage];
+            document.getElementById('stageBadge').innerText = `STAGES: ${currentStage + 1}/${quests.length}`;
+            document.getElementById('questType').innerText = q.type;
+            document.getElementById('sentenceText').innerHTML = q.question;
+            document.getElementById('feedbackMsg').innerText = '';
+
+            const optsContainer = document.getElementById('optionsContainer');
+            const fillForm = document.getElementById('fillForm');
+            optsContainer.innerHTML = '';
+
+            if (q.format === 'fill') {
+                optsContainer.style.display = 'none';
+                fillForm.style.display = 'block';
+                const input = document.getElementById('userInput');
+                input.value = '';
+                input.focus();
+            } else {
+                fillForm.style.display = 'none';
+                optsContainer.style.display = 'grid';
+
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'opt-btn';
+                    btn.innerText = opt;
+                    btn.onclick = () => checkOptionAnswer(opt);
+                    optsContainer.appendChild(btn);
+                });
+            }
+        }
+
+        function checkOptionAnswer(selectedOpt) {
+            const q = quests[currentStage];
+            processResult(selectedOpt === q.answer, q.explanation, q.answer);
+        }
+
+        function submitFillAnswer(e) {
+            e.preventDefault();
+            const input = document.getElementById('userInput');
+            const userVal = input.value.trim().toLowerCase();
+            const q = quests[currentStage];
+
+            processResult(userVal === q.answer.toLowerCase(), q.explanation, q.answer);
+        }
+
+        function processResult(isCorrect, explanation, correctAnswer) {
+            const feedback = document.getElementById('feedbackMsg');
+
+            if (isCorrect) {
+                playSound('correct');
+                feedback.className = 'feedback-msg correct';
+                feedback.innerText = `✓ CHÍNH XÁC! ${explanation}`;
+                currentStage++;
+                setTimeout(loadQuest, 1200);
+            } else {
+                playSound('wrong');
+                hp -= 10; // Trừ 10% HP cho mỗi câu sai trong 30 câu
+                if (hp < 0) hp = 0;
+                updateHpBar();
+
+                const win = document.getElementById('gameWindow');
+                win.classList.add('shake');
+                setTimeout(() => win.classList.remove('shake'), 400);
+
+                feedback.className = 'feedback-msg wrong';
+                feedback.innerText = `✕ SAI CÂU HỎI! Đáp án đúng: ${correctAnswer}. ${explanation}`;
+
+                if (hp <= 0) {
+                    setTimeout(() => endGame(false), 1500);
+                } else {
+                    currentStage++;
+                    setTimeout(loadQuest, 1800);
+                }
+            }
+        }
+
+        function updateHpBar() {
+            const fill = document.getElementById('hpFill');
+            fill.style.width = hp + '%';
+            if (hp <= 30) {
+                fill.style.background = '#ff0000';
+                fill.style.boxShadow = '0 0 12px #ff0000';
+            } else {
+                fill.style.background = 'var(--neon-red)';
+                fill.style.boxShadow = '0 0 8px var(--neon-red)';
+            }
+        }
+
+        function endGame(isWin) {
+            switchScreen('endScreen');
+            const title = document.getElementById('resultTitle');
+            const desc = document.getElementById('resultDesc');
+
+            document.getElementById('scoreText').innerText = `${currentStage}/${quests.length}`;
+            document.getElementById('finalHpText').innerText = `${hp}%`;
+
+            if (isWin) {
+                title.innerText = "MISSION ACCOMPLISHED!";
+                title.className = "result-title win";
+                desc.innerText = "Chúc mừng! Bạn đã hoàn thành trọn vẹn 30 STAGES và thoát khỏi Căn Cứ Ngầm!";
+            } else {
+                title.innerText = "SYSTEM CRITICAL: GAME OVER";
+                title.className = "result-title lose";
+                desc.innerText = "Năng lượng cạn kiệt! Bạn bị mắc kẹt tại Stage " + currentStage + "!";
+            }
+        }
+
+        function resetGame() {
+            switchScreen('startScreen');
+        }
+    </script>
+</body>
+</html>
